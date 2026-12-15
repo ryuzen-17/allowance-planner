@@ -1,0 +1,183 @@
+/* GENERAL DESIGN */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #081121;
+    color: #263449;
+}
+
+/* HEADER */
+header {
+    max-width: 11000px;
+    margin: 0 auto 25px;
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(135deg, #081121 #3986ed);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(30, 80, 150, 0.18);
+}
+
+header h1 {
+    margin-top: 0 0 12px;
+    font-size: 32px;
+}
+
+header p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,
+            0, 0, 0.07);
+}
+
+/* SECTIONS */
+section {
+    margin-bottom: 30px;
+    padding: 22px;
+    background: #f8faff;
+    border: 1px solid #e0eaff;
+    border-radius: 14px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #081121;
+    font-size: 23px;
+}
+
+/* INPUTS */
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #061223;
+    border-radius: 8px;
+    background: white;
+    color: #263449;
+    font-size: 15px;
+}
+
+input:focus,
+selec:focus,
+textarea:focus {
+    outline: none;
+    border-color: #041223;
+    box-shadow: 0 0 0 3px rgb(57,
+            134, 237, 0.13);
+}
+
+#allowance,
+#savings,
+#goal,
+#goal_amount {
+    max-width: 400px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/*EXPENSIVE TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+th {
+    padding: 13px;
+    background: #1761bd;
+    color: white;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+td input,
+td select {
+    min-width: 100px;
+}
+
+/* BUTTONS */
+button {
+    padding: 13px 22px;
+    margin: 8px 5px 0 0;
+    border: none;
+    border-radius: 9px;
+    background: #1761bd;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #10498f;
+}
+
+/* FOOTER */
+footer {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 18px;
+    text-align: center;
+    color: #64748b;
+}
+
+/* MOBILE DESIGN */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 12px
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    button {
+        width: 100%;
+        margin: 7 0;
+    }
+
+}
