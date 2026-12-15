@@ -1,174 +1,130 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,
-initial-scale=1">
-    </title>Allowance Budget
-    Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Allowance Budget Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1> Allowance Budget Planner</h1>
-        <p>Plan your allowance, list what you spend, and see how much you
-            can save.</p>
+    <header class="hero">
+        <span class="coin c1">₱</span><span class="coin c2">₱</span><span class="coin c3">₱</span><span class="coin c4">₱</span>
+        <h1>Allowance Budget Planner</h1>
+        <p>Plan your allowance, track what you spend, and watch your piggy bank fill up.</p>
     </header>
 
-    <main>
-        <form action="#" method="get">
+    <div class="layout">
 
-            <section id="step1">
-                <h2>1. My Allowance</h2>
-                </p>
-                <label for="allowance">Allowance amount</label>
-                <input id="allowance" name="allowance" type="number" placeholder="e.g.500">
-                </p>
-                <p>
-                    <label for="period">How often do you get it?</label>
-                    <select id="period" name="period">
-                        <option value="daily">Daily</option>
-                        <option value="weekly" selected>Weekly</option>
-                        <option value="monthly">Monthly</option>
-                    </select>
-                </p>
+        <form id="planner" action="#" method="get">
+
+            <section class="card">
+                <h2><span class="num">1</span> My Allowance</h2>
+                <div class="field-row">
+                    <p>
+                        <label for="allowance">Allowance amount</label>
+                        <input id="allowance" name="allowance" type="number" min="0" placeholder="e.g. 500">
+                    </p>
+                    <p>
+                        <label for="period">How often do you get it?</label>
+                        <select id="period" name="period">
+                            <option value="daily">Daily</option>
+                            <option value="weekly" selected>Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </p>
+                </div>
             </section>
 
-            <hr>
-
-
-            <section id="step2">
-                <h2>2. My Expenses</h2>
-                <p>List what do you spend your allowance on.</p>
-
-                <table_border="1" cellpadding="6">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>What I spend on</th>
-                            <th>Category</th>
-                            <th>Amount</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td><input typre="text" name="item1" placeholder="e.g snacks"></td>
-                            <td>
-                                <select name="category1">
-                                    <option>Food</option>
-                                    <option>Transport</option>
-                                    <option>Games / Fun</option>
-                                    <option>Other</option>
-                                </select>
-                            </td>
-                            <td><input type="number" name="amount1" min="0" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td><input type="text" name="item2"></td>
-                            </td>
-                            <select> name="category2">
-                                <option>Food</option>
-                                <option>Transport</option>
-                                <option>School</option>
-                                <option>Games / Fun</option>
-                                <option>Other</option>
-                            </select>
-                            </td>
-                            <input type="number" name="amount2" min="0" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td></td><input type="number" name="item3"></td>
-                            </td>
-                            <select name="category3">
-
-                                </option>Food</option>
-                                <option>Transport</option>
-                                <option>School</option>
-                                <option>Games / Fun</option>
-                                <option>Other</option>
-                            </select>
-                            </td>
-                            <td><input type="number" name="amount3" min="0" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td><input type="text" name="item4"></td>
-                            </td>
-                            <select name="category4">
-                                <option>Food</option>
-                                <option>Transport</option>
-                                <option>School</option>
-                                <option>Games / Fun</option>
-                                <option>Other</option>
-                            </select>
-                            </td>
-                            <td><input type="number" name="amount4" min="0" placeholder="0"></td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td><input type="text" name="item5"></td>
-                            </td>
-                            <select name="category5">
-                                <option>Food</option>
-                                <option>Transport</option>
-                                <option>School</option>
-                                <option>Games / Fun</option>
-                                <option>Other</option>
-                            </select>
-                            </td>
-                            <td><input type="number" name="amount5" min="0" placeholder="0"></td>
-                        </tr>
-                    </tbody>
-                    </tfoot>
-                    <tr>
-                        <th colspan="3">Total Expenses</th>
-                        <td><input type="number" name="total_expenses" min="0" placeholder="Add up your amounts"></td>
-                    </tr>
-                    </tfoot>
-                    </table>
+            <section class="card">
+                <h2><span class="num">2</span> My Expenses</h2>
+                <p class="hint">Tap a quick add, or press “Add expense” to type your own.</p>
+                <div class="chips" id="chips">
+                    <button type="button" class="chip" data-item="Snacks" data-cat="Food">🍟 Snacks</button>
+                    <button type="button" class="chip" data-item="Fare" data-cat="Transport">🚌 Fare</button>
+                    <button type="button" class="chip" data-item="Project" data-cat="School">📚 Project</button>
+                    <button type="button" class="chip" data-item="Games" data-cat="Games / Fun">🎮 Games</button>
+                    <button type="button" class="chip" data-item="Load" data-cat="Other">📱 Load</button>
+                </div>
+                <div id="rows"></div>
+                <button type="button" class="add" id="addRow">+ Add expense</button>
+                <p class="total">Total expenses <strong id="totalExp">₱0</strong></p>
             </section>
 
-            <hr>
-
-            <section id="step3">
-                <h2>3. My Savings</h2>
-                <p>Saving = Allowance - Total Expenses</p>
+            <section class="card">
+                <h2><span class="num">3</span> My Savings Goal</h2>
+                <p class="hint">Savings = Allowance − Total expenses</p>
+                <div class="field-row">
+                    <p>
+                        <label for="goal">What am I saving for?</label>
+                        <input id="goal" name="goal" type="text" placeholder="e.g. New headphones">
+                    </p>
+                    <p>
+                        <label for="goal_amount">How much is it?</label>
+                        <input id="goal_amount" name="goal_amount" type="number" min="0" placeholder="e.g. 1500">
+                    </p>
+                </div>
                 <p>
-                    <label for="savings" name="savings" type="number" placeholder="Allowance
-            minus expenses">
+                    <label for="notes">Notes / tips to myself</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="e.g. Bring baon to save money"></textarea>
                 </p>
-                <p>
-                    <label for="goal">What am I saving for?</label>
-                    <input id="goal" name="goal" type="text" placeholder="e.g New headphones">
-                </p>
-                <p>
-                    <label for="goal_amount" type="number" min="0" placeholder="e.g 1500">
-                </p>
-                <p>
-                    <label for="notes">Notes / tips to myself</label><br>
-                    <textarea id="notes" name="notes" rows="4" cols="40"
-                        placeholder="e.g. Bring baon to save money"></textarea>
-                </p>
+                <div class="actions">
+                    <button type="submit">Save my plan</button>
+                    <button type="reset" class="ghost">Clear</button>
+                </div>
             </section>
-
-            <p>
-                <button type="submit">Save my plan</button>
-                <button type="reset">Clear</button>
-            </p>
-
         </form>
-    </main>
 
-    </footer>
-    <hr>
-    <p><small>Tip: Save a little first before you spend! </small></p>
-    </footer>
+        <aside class="wallet" aria-live="polite">
+            <svg class="pig" id="pig" viewBox="0 0 200 160" role="img" aria-label="Piggy bank that fills with your savings">
+                <defs>
+                    <clipPath id="body"><ellipse cx="100" cy="90" rx="72" ry="52" /></clipPath>
+                </defs>
+                <rect x="50" y="125" width="24" height="28" rx="9" fill="#e8668f" />
+                <rect x="126" y="125" width="24" height="28" rx="9" fill="#e8668f" />
+                <path d="M124 50 L136 20 L154 54 Z" fill="#e8668f" />
+                <path d="M30 86 q-20 -4 -12 -24" stroke="#e8668f" stroke-width="6" fill="none" stroke-linecap="round" />
+                <ellipse cx="100" cy="90" rx="72" ry="52" fill="#ffb3cb" />
+                <g clip-path="url(#body)">
+                    <g id="pigFill" style="transform:translateY(104px)">
+                        <rect x="20" y="38" width="170" height="110" fill="#f5b83d" opacity="0.9" />
+                        <rect x="20" y="38" width="170" height="6" fill="#ffd978" />
+                    </g>
+                </g>
+                <ellipse cx="164" cy="97" rx="16" ry="13" fill="#ff8fb3" />
+                <circle cx="159" cy="97" r="2.5" fill="#a93a62" />
+                <circle cx="169" cy="97" r="2.5" fill="#a93a62" />
+                <circle cx="140" cy="76" r="4.5" fill="#0d2b2a" />
+                <rect x="80" y="42" width="36" height="8" rx="4" fill="#a93a62" />
+            </svg>
+            <p class="bubble" id="bubble">Oink! Enter your allowance to start.</p>
+
+            <div class="balance"><span>Savings</span><strong id="sumSaved">₱0</strong></div>
+            <div class="stats">
+                <div><span>Allowance</span><b id="sumAllowance">₱0</b></div>
+                <div><span>Spent</span><b id="sumSpent">₱0</b></div>
+            </div>
+
+            <div class="donut-box">
+                <div class="donut" id="donut"><div class="hole"><small>Spent</small><b id="donutTotal">₱0</b></div></div>
+                <ul class="legend" id="legend"></ul>
+            </div>
+
+            <div class="goal">
+                <p id="goalLabel">Saving goal</p>
+                <div class="bar"><i id="goalBar"></i></div>
+                <p class="goal-note" id="goalNote">Add a goal to see your progress.</p>
+            </div>
+        </aside>
+    </div>
+
+    <footer><p>💡 Tip: Save a little first before you spend!</p></footer>
+    <div class="toast" id="toast" role="status"></div>
 
     <script src="script.js"></script>
 </body>
